@@ -1,445 +1,878 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#285c4d">
-<title>Inscrições Abertas | Roda de Cura</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{--g:#285c4d;--g2:#397661;--gold:#d2b878;--ink:#263f37;--muted:#788b82;--bg:#f5f7f3;--line:#e3eae3;--red:#a85d59}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at top,#edf4ed,#f5f7f3 420px);font:15px/1.65 'DM Sans',sans-serif;color:var(--ink)}
-header{position:relative;overflow:hidden;text-align:center;color:white;background:linear-gradient(145deg,#214d40,#326b56 75%,#477d65);padding:32px 18px 28px;border-bottom:3px solid var(--gold);border-radius:0 0 28px 28px;box-shadow:0 8px 24px #204b3a1a}
-header:before{content:"";position:absolute;width:220px;height:220px;border:1px solid #ffffff20;border-radius:50%;left:-120px;top:-130px;box-shadow:0 0 0 24px #ffffff08,0 0 0 50px #ffffff05}
-header small{position:relative;color:#e9d9a9;letter-spacing:.24em;font-weight:800;font-size:10px}
-h1{position:relative;font:800 clamp(27px,6vw,38px)/1.2 Manrope;margin:12px auto 8px;max-width:800px}
-header p{position:relative;color:#e1ede5;margin:0;font-weight:600}
-.chips{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:17px auto 0;max-width:760px}
-.chip{background:#f1f5ed;color:#2b5946;border-radius:99px;padding:7px 14px;font-size:12px;font-weight:700}
-.hidden{display:none!important}
-main{width:min(100%,760px);margin:20px auto;padding:0 14px 35px}
-.panel{background:#ffffffed;border:1px solid var(--line);border-radius:21px;padding:21px;margin:14px 0;box-shadow:0 5px 22px #2c4b390b}
-h2{font:800 19px Manrope;color:var(--g);margin:0 0 10px}
-.muted{color:var(--muted);font-size:13px}
-.description{white-space:pre-wrap;overflow-wrap:anywhere}
-.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.slot{background:#f6f9f5;border:1px solid var(--line);border-radius:15px;padding:12px;text-align:center}
-.slot strong{display:block;font:800 24px Manrope;color:var(--g)}
-.slot span{font-size:11px;color:var(--muted)}
-.bar{height:9px;border-radius:99px;background:#edf1eb;overflow:hidden;margin:13px 0 5px}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,#609578,#cdb778);transition:width .25s}
-label{display:block;font-size:12px;font-weight:700;color:#466457;margin:13px 0 6px}
-input,textarea{width:100%;min-height:49px;border:1px solid #dfe8df;border-radius:13px;padding:12px 14px;background:#fbfcfa;color:var(--ink);font:inherit}
-textarea{min-height:105px;resize:vertical}
-input:focus,textarea:focus{outline:none;border-color:#83ab93;box-shadow:0 0 0 4px #7fa88d1c}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
-.full{grid-column:1/-1}
-.choice{display:flex;gap:9px;align-items:flex-start;background:#f8faf7;border:1px solid var(--line);padding:12px;border-radius:13px;margin:8px 0}
-.choice input{width:18px;min-height:18px;margin:3px 0;flex:0 0 18px}
-.warning{background:#fff8e9;border:1px solid #efe2c4;color:#735d32;border-radius:15px;padding:14px;font-size:13px;line-height:1.6;margin:16px 0}
-.warning b{display:block;margin-bottom:5px}
-.notice{padding:13px 15px;border-radius:14px;background:#edf6ef;color:#426b52;border:1px solid #dceade;margin:12px 0}
-.notice.error{background:#fff2f0;color:var(--red);border-color:#f0dcd8}
-button{width:100%;min-height:51px;border:0;border-radius:14px;background:var(--g);color:#fff;padding:13px 16px;font:700 14px 'DM Sans';cursor:pointer;box-shadow:0 4px 10px #23523e17}
-button:hover{background:var(--g2)}
-button:disabled{opacity:.55;cursor:wait}
-.success{text-align:center;padding:18px}
-.success strong{display:block;font:800 23px Manrope;color:var(--g)}
-.protocol{font:800 20px Manrope;color:var(--g);background:#f0f5ef;border-radius:12px;padding:10px;margin:12px 0;overflow-wrap:anywhere}
-.footer{text-align:center;color:#47705b;padding:22px 8px;font:700 13px Manrope}
-@media(max-width:560px){header{padding:27px 16px 24px;border-radius:0 0 24px 24px}main{margin:14px auto;padding:0 11px 28px}.panel{padding:16px;border-radius:18px}.grid{grid-template-columns:1fr}.full{grid-column:auto}.slots{gap:6px}.slot{padding:10px 5px}.slot strong{font-size:21px}.slot span{font-size:10px}input,textarea{font-size:16px}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173b32">
+  <meta name="description" content="Cadastro e inscrição para a Roda de Cura do T.U.C.U.V.O.R.I.">
+  <title>Cadastro & Inscrição | Roda de Cura</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --forest: #173b32;
+      --forest-2: #245346;
+      --forest-3: #34715c;
+      --gold: #b99a5b;
+      --ink: #202b27;
+      --muted: #68766f;
+      --paper: #f4f6f3;
+      --surface: #fff;
+      --line: #e1e7e2;
+      --soft: #edf3ef;
+      --warning-bg: #fbf6e9;
+      --warning-line: #eadcb8;
+      --danger: #a8443d;
+      --success: #246344;
+      --shadow: 0 18px 50px rgba(25, 49, 39, .07);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--paper); color: var(--ink);
+      font: 15px/1.65 "DM Sans", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, textarea, select { font: inherit; }
+    button { cursor: pointer; }
+    .hero {
+      position: relative; overflow: hidden; color: #fff;
+      background: linear-gradient(115deg, #142f29 0%, #1b4438 58%, #285b49 100%);
+      border-bottom: 3px solid var(--gold);
+    }
+    .hero::after {
+      content: ""; position: absolute; width: 420px; height: 420px;
+      right: -160px; top: -270px; border: 1px solid rgba(255,255,255,.12);
+      border-radius: 50%; box-shadow: 0 0 0 35px rgba(255,255,255,.035), 0 0 0 75px rgba(255,255,255,.025);
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative; z-index: 1; width: min(100% - 40px, 980px);
+      margin: auto; padding: 42px 0 36px; text-align: center;
+    }
+    .brand { color: #dfc992; font-size: 11px; font-weight: 700; letter-spacing: .22em; }
+    h1, h2, h3 { font-family: Manrope, "DM Sans", sans-serif; }
+    h1 { margin: 10px 0 8px; font-size: clamp(28px, 5vw, 42px); line-height: 1.15; letter-spacing: -.035em; }
+    .hero p { margin: 0; color: #d7e4dc; font-size: 15px; }
+    .event-meta {
+      display: flex; flex-wrap: wrap; justify-content: center;
+      gap: 9px; margin-top: 22px;
+    }
+    .meta-pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px;
+      border: 1px solid rgba(255,255,255,.17); border-radius: 999px;
+      color: #f1f4ef; background: rgba(255,255,255,.07); font-size: 12px; font-weight: 600;
+    }
+    main { width: min(100% - 32px, 900px); margin: 28px auto 0; padding-bottom: 36px; }
+    .tabs {
+      position: sticky; top: 10px; z-index: 10; display: flex; gap: 6px;
+      padding: 6px; margin-bottom: 20px; border: 1px solid var(--line);
+      border-radius: 15px; background: rgba(255,255,255,.94);
+      box-shadow: 0 8px 24px rgba(25,49,39,.07); backdrop-filter: blur(12px);
+    }
+    .tab {
+      flex: 1; min-height: 47px; border: 0; border-radius: 10px;
+      background: transparent; color: var(--muted); font-weight: 700;
+      transition: .18s ease;
+    }
+    .tab:hover { color: var(--forest); background: var(--soft); }
+    .tab.active { color: #fff; background: var(--forest); box-shadow: 0 3px 9px rgba(23,59,50,.18); }
+    .tab:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+      outline: 3px solid rgba(185,154,91,.45); outline-offset: 2px;
+    }
+    .pane[hidden] { display: none !important; }
+    .card {
+      margin: 0 0 18px; padding: clamp(19px, 3vw, 28px);
+      border: 1px solid var(--line); border-radius: var(--radius);
+      background: var(--surface); box-shadow: var(--shadow);
+    }
+    .section-heading { display: flex; align-items: flex-start; gap: 13px; margin-bottom: 20px; }
+    .section-number {
+      display: grid; place-items: center; flex: 0 0 34px; height: 34px;
+      border-radius: 10px; background: var(--soft); color: var(--forest);
+      font: 800 13px Manrope, sans-serif;
+    }
+    h2 { margin: 0; color: var(--forest); font-size: 19px; line-height: 1.35; letter-spacing: -.02em; }
+    .section-heading p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+    .field-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 17px 15px; }
+    .field.full { grid-column: 1 / -1; }
+    label.field-label, .group-label {
+      display: block; margin: 0 0 7px; color: #344a40; font-size: 13px; font-weight: 700;
+    }
+    .optional { color: #89958e; font-size: 11px; font-weight: 500; }
+    input:not([type=radio]):not([type=checkbox]), textarea, select {
+      display: block; width: 100%; min-height: 47px; padding: 11px 13px;
+      border: 1px solid #d9e1db; border-radius: 10px; background: #fcfdfc;
+      color: var(--ink); transition: border-color .15s, box-shadow .15s;
+    }
+    input::placeholder, textarea::placeholder, select:invalid { color: #9aa59e; }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: #6d9a83; box-shadow: 0 0 0 3px rgba(52,113,92,.11); }
+    textarea { min-height: 112px; resize: vertical; }
+    .help { margin: 6px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .radio-list { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px; }
+    .choice {
+      display: flex; align-items: flex-start; gap: 10px; min-height: 48px;
+      padding: 12px; border: 1px solid var(--line); border-radius: 10px;
+      background: #fbfcfb; color: #35443c; font-size: 13px; cursor: pointer;
+    }
+    .choice:has(input:checked) { border-color: #8eaf9a; background: #f0f6f1; }
+    .choice input { flex: 0 0 auto; width: 17px; height: 17px; margin: 2px 0 0; accent-color: var(--forest-2); }
+    .callout {
+      margin: 18px 0; padding: 15px 16px; border: 1px solid var(--warning-line);
+      border-left: 3px solid var(--gold); border-radius: 10px;
+      background: var(--warning-bg); color: #665735; font-size: 13px;
+    }
+    .callout strong { display: block; margin-bottom: 4px; color: #574721; font-size: 12px; letter-spacing: .04em; }
+    .callout p { margin: 0; }
+    .info-box {
+      padding: 15px 16px; border: 1px solid #dce8df; border-left: 3px solid var(--forest-3);
+      border-radius: 10px; background: #f3f7f4; color: #33463d; font-size: 13px;
+    }
+    .consent { margin: 15px 0 18px; }
+    .consent .choice { background: #f7faf7; }
+    .primary-btn, .secondary-btn {
+      display: inline-flex; justify-content: center; align-items: center; gap: 8px;
+      width: 100%; min-height: 49px; padding: 12px 18px; border: 1px solid transparent;
+      border-radius: 10px; font-weight: 700; transition: .18s ease;
+    }
+    .primary-btn { color: #fff; background: var(--forest); box-shadow: 0 5px 12px rgba(23,59,50,.14); }
+    .primary-btn:hover { background: var(--forest-2); transform: translateY(-1px); }
+    .primary-btn:disabled { opacity: .6; cursor: wait; transform: none; }
+    .secondary-btn { color: var(--forest); background: var(--soft); border-color: #dce7df; }
+    .secondary-btn:hover { background: #e3eee6; }
+    .message { margin: 14px 0; padding: 12px 14px; border-radius: 10px; font-size: 13px; }
+    .message[hidden] { display: none; }
+    .message.error { color: var(--danger); background: #fff2f0; border: 1px solid #f0d8d4; }
+    .message.ok { color: var(--success); background: #eef7f0; border: 1px solid #d8eadd; }
+    .success { padding: 26px 10px 12px; text-align: center; }
+    .success[hidden] { display: none; }
+    .success-mark { display: grid; place-items: center; width: 54px; height: 54px; margin: 0 auto 14px; border-radius: 50%; color: var(--success); background: #eaf4ed; font-size: 25px; }
+    .success h2 { font-size: 22px; }
+    .success p { color: var(--muted); }
+    .event-description { white-space: pre-wrap; overflow-wrap: anywhere; color: #4e5e55; }
+    .availability-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .stat { padding: 15px 10px; border: 1px solid var(--line); border-radius: 12px; background: #fafcfb; text-align: center; }
+    .stat strong { display: block; color: var(--forest); font: 800 26px Manrope, sans-serif; letter-spacing: -.03em; }
+    .stat span { color: var(--muted); font-size: 11px; }
+    .progress { height: 7px; margin: 16px 0 7px; overflow: hidden; border-radius: 99px; background: #e9eee9; }
+    .progress span { display: block; width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #34715c, #b99a5b); transition: width .25s ease; }
+    .footer { padding: 20px 8px 4px; color: #738078; text-align: center; font-size: 12px; }
+    .protocol { display: inline-block; margin: 10px 0; padding: 10px 18px; border: 1px dashed #b9cbbd; border-radius: 9px; background: #f3f8f4; color: var(--forest); font: 800 20px Manrope, sans-serif; letter-spacing: .06em; }
+    .privacy-note { margin-top: 13px; color: #87928b; font-size: 11px; line-height: 1.5; }
+    @media (max-width: 620px) {
+      .hero-inner { width: min(100% - 32px, 980px); padding: 32px 0 27px; }
+      main { width: min(100% - 22px, 900px); margin-top: 17px; }
+      .field-grid, .radio-list { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .card { border-radius: 14px; }
+      .tab { min-height: 44px; font-size: 13px; }
+      .availability-grid { gap: 6px; }
+      .stat { padding: 12px 5px; }
+      .stat strong { font-size: 22px; }
+      .stat span { font-size: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
+  </style>
 </head>
 <body>
-<header>
-  <small>T.U.C.U.V.O.R.I.</small>
-  <h1 id="title">Inscrições | Roda de Cura</h1>
-  <p id="edition">Carregando informações da edição…</p>
-  <div class="chips">
-    <span class="chip" id="date">Data a confirmar</span>
-    <span class="chip" id="time">Horário a confirmar</span>
-    <span class="chip" id="place">Local a confirmar</span>
-    <span class="chip hidden" id="address"></span>
-  </div>
-</header>
-<main>
-  <section class="panel" id="aboutPanel">
-    <h2>Orientações sobre a Roda de Cura</h2>
-    <div id="description" class="description">Carregando informações…</div>
-    <div id="instructions" class="muted description" style="margin-top:12px"></div>
-  </section>
-
-  <section class="panel" id="availabilityPanel">
-    <h2>Disponibilidade de vagas</h2>
-    <div class="slots">
-      <div class="slot"><strong id="capacity">—</strong><span>Vagas totais</span></div>
-      <div class="slot"><strong id="count">—</strong><span>Inscrições</span></div>
-      <div class="slot"><strong id="left">—</strong><span>Disponíveis</span></div>
-    </div>
-    <div class="bar"><i id="progress" style="width:0%"></i></div>
-    <p id="slotText" class="muted">Atualizando disponibilidade…</p>
-  </section>
-
-  <section class="panel" id="formPanel">
-    <h2>Faça sua inscrição</h2>
-    <p class="muted">Preencha seus dados com atenção. Os campos marcados são obrigatórios.</p>
-    <form id="form">
-      <div class="grid">
-        <div class="full">
-          <label for="name">Nome completo</label>
-          <input id="name" maxlength="120" autocomplete="name" required placeholder="Digite seu nome completo">
-        </div>
-        <div>
-          <label for="birth">Data de nascimento</label>
-          <input id="birth" type="date" required>
-        </div>
-        <div>
-          <label for="cpf">CPF</label>
-          <input id="cpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" required>
-        </div>
-        <div class="full">
-          <label for="phone">Telefone / WhatsApp</label>
-          <input id="phone" type="tel" inputmode="tel" maxlength="16" autocomplete="tel" placeholder="(11) 99999-9999" required>
-        </div>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="brand">T.U.C.U.V.O.R.I.</div>
+      <h1 id="pageTitle">Roda de Cura</h1>
+      <p id="edition">Carregando informações da edição…</p>
+      <div class="event-meta" aria-label="Informações do encontro">
+        <span class="meta-pill" id="date">Data a confirmar</span>
+        <span class="meta-pill" id="time">Horário a confirmar</span>
+        <span class="meta-pill" id="place">Local a confirmar</span>
       </div>
+    </div>
+  </header>
 
-      <label>É a sua primeira vez participando de uma Roda de Cura?</label>
-      <label class="choice"><input type="radio" name="firstTime" value="true" required> Sim, é minha primeira vez.</label>
-      <label class="choice"><input type="radio" name="firstTime" value="false"> Não, já participei anteriormente.</label>
+  <main>
+    <nav class="tabs" role="tablist" aria-label="Cadastro e inscrição">
+      <button class="tab active" type="button" role="tab" id="tabCadastro" aria-selected="true" aria-controls="paneCadastro">Cadastro</button>
+      <button class="tab" hidden type="button" role="tab" id="tabInscricao" aria-selected="false" aria-controls="paneInscricao">Inscrição</button>
+    </nav>
 
-      <label for="reason">Qual problema ou situação levou você a querer participar da Roda de Cura?</label>
-      <textarea id="reason" maxlength="2000" required placeholder="..."></textarea>
+    <section class="pane" id="paneCadastro" role="tabpanel" aria-labelledby="tabCadastro">
+      <form id="registrationForm" novalidate>
+        <section class="card">
+          <div class="section-heading">
+            <span class="section-number">01</span>
+            <div><h2>Dados pessoais</h2><p>Informações básicas para identificação e contato.</p></div>
+          </div>
+          <div class="field-grid">
+            <div class="field full">
+              <label class="field-label" for="name">Nome Completo</label>
+              <input id="name" name="name" maxlength="120" autocomplete="name" required placeholder="Digite seu nome completo">
+            </div>
 
-      <div class="warning"><b>ATENÇÃO AO PREENCHER SUA INSCRIÇÃO</b>Confira cuidadosamente todas as informações antes de finalizar. Após o envio, não será possível alterar seus dados diretamente pelo formulário. Caso identifique algum erro posteriormente, entre em contato com a organização da Roda de Cura para solicitar a correção. Certifique-se de que todas as informações estão corretas antes de confirmar sua inscrição.</div>
+            <div class="field full">
+              <label class="field-label" for="preferredName">Como prefere ser chamado(a)?</label>
+              <input id="preferredName" name="preferredName" maxlength="80" required placeholder="...">
+            </div>
 
-      <label class="choice"><input type="checkbox" id="confirm" required> Revisei meus dados e confirmo que estão corretos.</label>
-      <div id="formMsg" class="notice hidden" role="status" aria-live="polite"></div>
-      <button id="submit" type="submit">Confirmar minha inscrição</button>
-    </form>
-  </section>
+            <div class="field full">
+              <label class="field-label" for="cpf">CPF</label>
+              <input id="cpf" name="cpf" inputmode="numeric" autocomplete="off" maxlength="14" required placeholder="000.000.000-00">
+              <p class="help">Usado para localizar seu cadastro na hora da inscrição.</p>
+            </div>
 
-  <section class="panel success hidden" id="success">
-    <strong>Inscrição realizada com sucesso!</strong>
-    <p id="successText">Sua inscrição foi registrada. Agradecemos pela participação!</p>
-    <p class="muted">Guarde seu número de protocolo:</p>
-    <div class="protocol" id="protocol"></div>
-  </section>
+            <div class="field full">
+              <label class="field-label" for="birthDate">Data de Nascimento</label>
+              <input id="birthDate" name="birthDate" type="date" autocomplete="bday" required>
+            </div>
 
-  <div class="footer">A casa é de todos. Todos usufruem. Axé a todos!</div>
-</main>
+            <div class="field full">
+              <label class="field-label" for="phone">WhatsApp com DDD</label>
+              <input id="phone" name="phone" type="tel" inputmode="tel" maxlength="16" autocomplete="tel" required placeholder="(11) 99999-9999">
+            </div>
 
-<script type="module">
-import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js';
-import { getDatabase, ref, onValue, push, set, runTransaction, get } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js';
+            <div class="field full">
+              <label class="field-label" for="email">E-mail para Contato <span class="optional">[Opcional]</span></label>
+              <input id="email" name="email" type="email" maxlength="160" autocomplete="email" placeholder="nome@exemplo.com">
+            </div>
 
-const firebaseConfig = {
-  apiKey: "AIzaSyDNCSNXQ9miRju0HCdZTdBlrxF23VMCaDg",
-  authDomain: "roda-de-cura.firebaseapp.com",
-  databaseURL: "https://roda-de-cura-default-rtdb.firebaseio.com",
-  projectId: "roda-de-cura",
-  storageBucket: "roda-de-cura.firebasestorage.app",
-  messagingSenderId: "304844490843",
-  appId: "1:304844490843:web:ec91649a8430adcd06d77e"
-};
+            <div class="field full">
+              <label class="field-label" for="emergencyName">Contato de Emergência <span class="optional">[Opcional]</span></label>
+              <input id="emergencyName" maxlength="120" placeholder="Nome da pessoa">
+            </div>
 
-const app = initializeApp(firebaseConfig);
-const db = getDatabase(app);
-const root = 'rodaCura';
-const $ = id => document.getElementById(id);
+            <div class="field full">
+              <label class="field-label" for="emergencyPhone">Telefone do Contato de Emergência <span class="optional">[Opcional]</span></label>
+              <input id="emergencyPhone" type="tel" inputmode="tel" maxlength="16" placeholder="(11) 99999-9999">
+            </div>
+          </div>
+        </section>
 
-let activeId = null;
-let current = {};
-let submitting = false;
-let latestPublicEvents = {};
+        <section class="card">
+          <div class="section-heading">
+            <span class="section-number">02</span>
+            <div><h2>Informações para o Trabalho Espiritual</h2><p>Compartilhe somente o que considerar necessário.</p></div>
+          </div>
+          <div class="field">
+            <span class="group-label">Você já participou de alguma Gira ou Roda de Cura?</span>
+            <div class="radio-list">
+              <label class="choice"><input type="radio" name="participated" value="Sim" required> Sim</label>
+              <label class="choice"><input type="radio" name="participated" value="Não"> Não</label>
+            </div>
+          </div>
+          <div class="field" style="margin-top:18px">
+            <label class="field-label" for="healingIntent">Qual é a sua principal intenção ou pedido para este encontro?</label>
+            <p class="help">Ex.: superar um trauma, melhorar um aspecto seu, superar uma dor, aprender a Lidar com o passado.</p>
+            <textarea id="healingIntent" name="healingIntent" maxlength="2000" required placeholder="Escreva sua resposta..."></textarea>
+          </div>
+          <div class="field" style="margin-top:18px">
+            <label class="field-label" for="restrictions">Possui alguma restrição física ou necessidade de acessibilidade que exija atenção durante o trabalho?</label>
+            <p class="help">Ex.: dificuldade para permanecer em pé, mobilidade reduzida.</p>
+            <textarea id="restrictions" name="restrictions" maxlength="2000" placeholder="Descreva aqui..."></textarea>
+          </div>
+          <div class="field" style="margin-top:18px">
+            <span class="group-label">Tem alguma alergia a Ervas ou Comidas?</span>
+            <div class="radio-list">
+              <label class="choice"><input type="radio" name="hasAllergies" value="Sim" required> Sim</label>
+              <label class="choice"><input type="radio" name="hasAllergies" value="Não"> Não</label>
+            </div>
+            <div id="allergyDetailsWrap" style="margin-top:12px" hidden>
+              <label class="field-label" for="allergyDetails">Quais são as Alergias?</label>
+              <textarea id="allergyDetails" maxlength="1500" placeholder="Descreva as ervas, alimentos ou substâncias."></textarea>
+            </div>
+          </div>
+          <div class="field" style="margin-top:18px">
+            <label class="field-label" for="discoverySource">Como conheceu a Roda de Cura?<span class="optional">— opcional</span></label>
+            <select id="discoverySource">
+              <option value="">Selecione uma opção</option>
+              <option>Redes Sociais</option>
+              <option>Indicação de Amigos / Familiares</option>
+              <option>Já frequento o Terreiro</option>
+              <option>Já participei anteriormente</option>
+              <option>Outros</option>
+            </select>
+          </div>
+        </section>
 
-function message(text, isError = false) {
-  const box = $('formMsg');
-  box.textContent = text;
-  box.classList.toggle('error', isError);
-  box.classList.remove('hidden');
-}
-function clearMessage() {
-  $('formMsg').classList.add('hidden');
-}
-function cpfValid(value) {
-  const n = String(value).replace(/\D/g, '');
-  if (n.length !== 11 || /^(\d)\1+$/.test(n)) return false;
-  let sum = 0;
-  for (let i = 0; i < 9; i++) sum += Number(n[i]) * (10 - i);
-  let digit = (sum * 10) % 11;
-  if (digit === 10) digit = 0;
-  if (digit !== Number(n[9])) return false;
-  sum = 0;
-  for (let i = 0; i < 10; i++) sum += Number(n[i]) * (11 - i);
-  digit = (sum * 10) % 11;
-  if (digit === 10) digit = 0;
-  return digit === Number(n[10]);
-}
-function capacity(eventData) {
-  return Math.max(0, Number(eventData?.initialSlots) || 0) +
-         Math.max(0, Number(eventData?.extraSlots) || 0);
-}
-function registrationCount(eventData) {
-  return Math.max(0, Number(eventData?.registeredCount) || 0);
-}
-function formatDate(value) {
-  if (!value) return 'Data a confirmar';
-  const date = new Date(`${value}T12:00:00`);
-  return Number.isNaN(date.getTime())
-    ? 'Data a confirmar'
-    : date.toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
-}
-function latestEvent(entries) {
-  return Object.entries(entries || {}).sort((a, b) => {
-    const aCreated = Number(a[1]?.createdAt || a[1]?.created_at || a[1]?.updatedAt || 0);
-    const bCreated = Number(b[1]?.createdAt || b[1]?.created_at || b[1]?.updatedAt || 0);
-    return bCreated - aCreated;
-  })[0] || null;
-}
-function setFormEnabled(enabled) {
-  $('form').querySelectorAll('input, textarea, button').forEach(control => {
-    control.disabled = !enabled || submitting;
-  });
-}
-function render(eventData) {
-  current = eventData || {};
-  const cap = capacity(current);
-  const count = registrationCount(current);
-  const left = Math.max(0, cap - count);
-  const percentage = cap ? Math.min(100, count / cap * 100) : 0;
-  const isOpen = current.status === 'open' && left > 0;
+        <section class="card">
+          <div class="section-heading">
+            <span class="section-number">03</span>
+            <div><h2>Preceito e Privacidade (LGPD)</h2><p>Confirmações necessárias para concluir o cadastro.</p></div>
+          </div>
 
-  $('title').textContent = current.name || 'Roda de Cura';
-  $('edition').textContent = `${current.edition ? current.edition + ' · ' : ''}${isOpen ? 'Inscrições Abertas' : (current.status === 'open' && left === 0 ? 'Vagas Esgotadas' : 'Inscrições Encerradas')}`;
-  $('date').textContent = formatDate(current.date);
-  $('time').textContent = current.time ? `Horário: ${current.time}` : 'Horário a confirmar';
-  $('place').textContent = current.place || 'Local a confirmar';
+          <div class="lgpd-body">
+            <section class="callout" style="border-left-color:var(--forest-3);background:#f3f7f4;border-color:#dce8df">
+              <strong>PRIVACIDADE E PROTEÇÃO DE DADOS — LGPD</strong>
+              <p>Os dados serão utilizados pelo T.U.C.U.V.O.R.I. para identificar você, administrar seu cadastro, organizar sua participação nos encontros e, quando necessário, orientar o acolhimento conforme as necessidades informadas. O acesso será restrito às pessoas autorizadas pela organização. Os dados serão mantidos pelo período necessário às finalidades informadas e às obrigações aplicáveis. Você pode solicitar acesso, correção ou informações sobre o tratamento dos seus dados diretamente à organização.</p>
+            </section>
 
-  if (current.address) {
-    $('address').textContent = current.address;
-    $('address').classList.remove('hidden');
-  } else {
-    $('address').classList.add('hidden');
-  }
+            <div class="consent">
+              <label class="choice">
+                <input type="checkbox" id="precept" required>
+                <span>Confirmo que li e estou ciente das orientações de preceito para o trabalho espiritual. <strong>(Obrigatório)</strong></span>
+              </label>
+            </div>
 
-  $('description').textContent = current.description || 'Em breve serão publicadas as informações do encontro.';
-  $('instructions').textContent = current.instructions || '';
-  $('capacity').textContent = cap;
-  $('count').textContent = count;
-  $('left').textContent = left;
-  $('progress').style.width = percentage + '%';
+            <div class="consent">
+              <label class="choice">
+                <input type="checkbox" id="lgpdConsent" required>
+                <span>Li o aviso de privacidade e estou ciente do tratamento dos meus dados pessoais para as finalidades informadas. <strong>(Obrigatório)</strong></span>
+              </label>
+            </div>
 
-  if (current.status !== 'open') {
-    $('slotText').textContent = 'As inscrições estão encerradas.';
-  } else if (left === 0) {
-    $('slotText').textContent = 'As vagas foram preenchidas.';
-  } else {
-    $('slotText').textContent = `Há ${left} ${left === 1 ? 'vaga disponível' : 'vagas disponíveis'}.`;
-  }
+            <div class="consent">
+              <label class="choice">
+                <input type="checkbox" id="whatsappConsent">
+                <span>Autorizo receber pelo WhatsApp comunicados sobre este encontro e atividades do T.U.C.U.V.O.R.I. <span class="optional">(Opcional)</span></span>
+              </label>
+            </div>
 
-  $('formPanel').classList.toggle('hidden', !isOpen);
-  if (isOpen) setFormEnabled(true);
-}
-function renderNoEvent() {
-  current = {};
-  activeId = null;
-  $('title').textContent = 'Roda de Cura';
-  $('edition').textContent = 'Inscrições ainda não disponíveis';
-  $('date').textContent = 'Data a confirmar';
-  $('time').textContent = 'Horário a confirmar';
-  $('place').textContent = 'Local a confirmar';
-  $('address').classList.add('hidden');
-  $('description').textContent = 'As inscrições ainda não foram publicadas. Aguarde a abertura da próxima edição.';
-  $('instructions').textContent = '';
-  $('capacity').textContent = '—';
-  $('count').textContent = '—';
-  $('left').textContent = '—';
-  $('progress').style.width = '0%';
-  $('slotText').textContent = 'Nenhuma edição foi cadastrada até o momento.';
-  $('formPanel').classList.add('hidden');
-}
-function selectLatestEvent(allEvents) {
-  latestPublicEvents = allEvents || {};
-  const latest = latestEvent(latestPublicEvents);
-  if (!latest) {
-    renderNoEvent();
-    return;
-  }
-  activeId = latest[0];
-  render(latest[1]);
-}
+            <div id="formMsg" class="message" role="status" aria-live="polite" hidden></div>
 
-// Máscaras de CPF e telefone.
-$('cpf').addEventListener('input', event => {
-  let value = event.target.value.replace(/\D/g, '').slice(0, 11);
-  if (value.length > 9) value = value.replace(/(\d{3})(\d{3})(\d{3})(\d{1,2})/, '$1.$2.$3-$4');
-  else if (value.length > 6) value = value.replace(/(\d{3})(\d{3})(\d{1,3})/, '$1.$2.$3');
-  else if (value.length > 3) value = value.replace(/(\d{3})(\d{1,3})/, '$1.$2');
-  event.target.value = value;
-});
-$('phone').addEventListener('input', event => {
-  let value = event.target.value.replace(/\D/g, '').slice(0, 11);
-  if (value.length > 10) value = value.replace(/(\d{2})(\d{5})(\d{1,4})/, '($1) $2-$3');
-  else if (value.length > 6) value = value.replace(/(\d{2})(\d{4})(\d{1,4})/, '($1) $2-$3');
-  else if (value.length > 2) value = value.replace(/(\d{2})(\d{1,5})/, '($1) $2');
-  event.target.value = value;
-});
+            <button class="primary-btn" id="submit" type="submit">Enviar cadastro</button>
+          </div>
+        </section>
+      </form>
 
-// A cada publicação/alteração do painel, a página seleciona a edição mais nova.
-// A ordenação usa createdAt para que novas inscrições não façam uma edição antiga
-// "pular" para o topo apenas porque seu contador foi atualizado.
-onValue(ref(db, `${root}/publicEvents`), snapshot => {
-  selectLatestEvent(snapshot.val() || {});
-}, error => {
-  console.error('Erro ao carregar edições públicas:', error);
-  $('description').textContent = 'Não foi possível carregar as informações. Verifique sua conexão ou as permissões de leitura do Firebase.';
-  $('slotText').textContent = `Falha ao consultar ${root}/publicEvents: ${error.message}`;
-  $('formPanel').classList.add('hidden');
-});
+      <section class="card success" id="success" hidden>
+        <div class="success-mark" aria-hidden="true">✓</div>
+        <h2>Cadastro realizado</h2>
+        <p>Seus dados foram enviados à organização. Para participar desta edição, acesse a aba <strong>Inscrição</strong> e conclua a etapa correspondente.</p>
+        <button class="secondary-btn" type="button" id="goToEnrollment">Ir para inscrição</button>
+      </section>
+    </section>
 
-$('form').addEventListener('submit', async event => {
-  event.preventDefault();
-  if (submitting) return;
-  clearMessage();
+    <section class="pane" id="paneInscricao" role="tabpanel" aria-labelledby="tabInscricao" hidden>
+      <section class="card" id="availabilityPanel">
+        <div class="section-heading">
+          <span class="section-number">01</span>
+          <div><h2>Disponibilidade de vagas</h2><p>Acompanhe as vagas em tempo real antes de confirmar sua presença.</p></div>
+        </div>
+        <div class="availability-grid">
+          <div class="stat"><strong id="capacity">50</strong><span>Vagas totais</span></div>
+          <div class="stat"><strong id="count">0</strong><span>Inscrições</span></div>
+          <div class="stat"><strong id="left">50</strong><span>Disponíveis</span></div>
+        </div>
+        <div class="progress" aria-label="Ocupação das vagas"><span id="progress"></span></div>
+        <p class="help" id="slotText" aria-live="polite">Aguardando informações da edição.</p>
+      </section>
 
-  if (!activeId || !current || !Object.keys(current).length) {
-    message('Nenhuma edição foi encontrada para inscrição.', true);
-    return;
-  }
-  if (!$('confirm').checked) {
-    message('Confirme que revisou seus dados antes de finalizar.', true);
-    return;
-  }
+      <section class="card">
+        <div class="section-heading">
+          <span class="section-number">02</span>
+          <div><h2>Sobre o encontro e orientações</h2><p>Leia com atenção antes de enviar sua inscrição.</p></div>
+        </div>
+        <div id="description" class="event-description">Carregando informações…</div>
+        <div id="instructions" class="info-box" style="margin-top:16px;white-space:pre-wrap" hidden></div>
+        <div class="callout" style="margin-top:16px;margin-bottom:0">
+          <strong>COMO FUNCIONA A INSCRIÇÃO</strong>
+          <p>Use o mesmo <strong>nome completo</strong>, <strong>data de nascimento</strong> e <strong>CPF</strong> do seu cadastro. Se ainda não tiver cadastro, você será levado automaticamente para a aba <strong>Cadastro</strong> com os campos preenchidos.</p>
+        </div>
+      </section>
 
-  const name = $('name').value.trim();
-  const birth = $('birth').value;
-  const cpf = $('cpf').value.replace(/\D/g, '');
-  const phone = $('phone').value.trim();
-  const reason = $('reason').value.trim();
-  const first = document.querySelector('input[name="firstTime"]:checked');
+      <section class="card" id="enr-enrollPanel" hidden>
+        <div class="section-heading">
+          <span class="section-number">03</span>
+          <div><h2>Confirmar inscrição</h2><p>Preencha os dados abaixo para localizar seu cadastro e garantir sua vaga.</p></div>
+        </div>
+        <form id="enr-enrollmentForm" novalidate>
+          <div class="field-grid">
+            <div class="field full">
+              <label class="field-label" for="enr-name">Nome completo</label>
+              <input id="enr-name" maxlength="120" autocomplete="name" required placeholder="Digite seu nome completo">
+            </div>
+            <div class="field">
+              <label class="field-label" for="enr-birthDate">Data de nascimento</label>
+              <input id="enr-birthDate" type="date" autocomplete="bday" required>
+            </div>
+            <div class="field">
+              <label class="field-label" for="enr-cpf">CPF</label>
+              <input id="enr-cpf" inputmode="numeric" autocomplete="off" maxlength="14" required placeholder="000.000.000-00">
+            </div>
+          </div>
 
-  if (name.length < 3) return message('Informe seu nome completo.', true);
-  if (!birth || new Date(`${birth}T00:00:00`) >= new Date()) return message('Informe uma data de nascimento válida.', true);
-  if (!cpfValid(cpf)) return message('Informe um CPF válido.', true);
-  if (phone.replace(/\D/g, '').length < 10) return message('Informe um telefone com DDD.', true);
-  if (!first) return message('Selecione se esta é sua primeira participação.', true);
-  if (reason.length < 3) return message('Conte brevemente o motivo da sua participação.', true);
+          <div class="consent">
+            <label class="choice">
+              <input type="checkbox" id="enr-confirm" required>
+              <span>Confirmo que os dados informados são meus e estão corretos, e autorizo seu uso para registrar minha inscrição nesta edição. <strong>(Obrigatório)</strong></span>
+            </label>
+          </div>
 
-  submitting = true;
-  $('submit').disabled = true;
-  $('submit').textContent = 'Registrando inscrição…';
+          <div id="enr-formMsg" class="message" role="status" aria-live="polite" hidden></div>
+          <button class="primary-btn" id="enr-submit" type="submit">Confirmar inscrição</button>
+          <p class="privacy-note">Seu CPF é usado apenas para localizar seu cadastro existente e vincular sua presença a este encontro.</p>
+        </form>
 
-  let publicReserved = false;
-  let adminReserved = false;
-  const eventId = activeId;
-  const eventSnapshot = { ...current };
+        <div class="success" id="enr-success" hidden>
+          <div class="success-mark" aria-hidden="true">✓</div>
+          <h2>Inscrição confirmada</h2>
+          <p id="enr-successText"></p>
+          <p class="help">Guarde seu número de protocolo:</p>
+          <div class="protocol" id="enr-protocol"></div>
+          <button class="secondary-btn" type="button" id="copyProtocol">Copiar protocolo</button>
+        </div>
+      </section>
+    </section>
 
-  try {
-    // Verifica novamente se a edição ainda é a mais recente antes de reservar a vaga.
-    const latestSnap = await get(ref(db, `${root}/publicEvents`));
-    const latest = latestEvent(latestSnap.val() || {});
-    if (!latest || latest[0] !== eventId) {
-      selectLatestEvent(latestSnap.val() || {});
-      throw new Error('Uma nova edição foi publicada. Atualizamos a página; confira os dados e envie sua inscrição novamente.');
-    }
+    <footer class="footer">A casa é de todos. Todos usufruem. Axé a todos!</footer>
+  </main>
 
-    // Reserva atomicamente a vaga no registro público da edição.
-    const publicEventRef = ref(db, `${root}/publicEvents/${eventId}`);
-    const publicTx = await runTransaction(publicEventRef, eventData => {
-      if (!eventData || eventData.status !== 'open') return;
-      const total = Math.max(0, Number(eventData.initialSlots) || 0) +
-                    Math.max(0, Number(eventData.extraSlots) || 0);
-      const currentCount = Math.max(0, Number(eventData.registeredCount) || 0);
-      if (currentCount >= total) return;
-      eventData.registeredCount = currentCount + 1;
-      eventData.updatedAt = Date.now();
-      return eventData;
-    });
-    if (!publicTx.committed) throw new Error('As vagas desta edição foram preenchidas ou as inscrições foram encerradas.');
-    publicReserved = true;
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+    import {
+      getDatabase, ref, push, set, update, onValue, get, runTransaction
+    } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
 
-    // Mantém o contador do painel administrativo sincronizado.
-    const adminEventRef = ref(db, `${root}/events/${eventId}`);
-    const adminTx = await runTransaction(adminEventRef, adminData => {
-      if (!adminData) return;
-      adminData.registeredCount = Math.max(0, Number(adminData.registeredCount) || 0) + 1;
-      adminData.updatedAt = Date.now();
-      return adminData;
-    });
-    if (!adminTx.committed) throw new Error('A vaga foi reservada, mas não foi possível sincronizar o painel administrativo.');
-
-    adminReserved = true;
-
-    // Usa o mesmo identificador nos participantes da edição e no cadastro geral.
-    const participantRef = push(ref(db, `${root}/events/${eventId}/participants`));
-    const registrationId = participantRef.key;
-    const protocol = 'RC-' + Math.random().toString(36).substring(2, 8).toUpperCase();
-    const participant = {
-      eventId,
-      edition: eventSnapshot.edition || '',
-      eventName: eventSnapshot.name || 'Roda de Cura',
-      name,
-      birthDate: birth,
-      cpf,
-      phone,
-      firstTime: first.value === 'true',
-      reason,
-      protocol,
-      status: 'active',
-      createdAt: Date.now()
+    const firebaseConfig = {
+      apiKey: "AIzaSyDNCSNXQ9miRju0HCdZTdBlrxF23VMCaDg",
+      authDomain: "roda-de-cura.firebaseapp.com",
+      databaseURL: "https://roda-de-cura-default-rtdb.firebaseio.com",
+      projectId: "roda-de-cura",
+      storageBucket: "roda-de-cura.firebasestorage.app",
+      messagingSenderId: "304844490843",
+      appId: "1:304844490843:web:ec91649a8430adcd06d77e"
     };
 
-    await Promise.all([
-      set(participantRef, participant),
-      set(ref(db, `${root}/registrations/${registrationId}`), participant)
-    ]);
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const root = "rodaCura";
+    const $ = id => document.getElementById(id);
 
-    $('formPanel').classList.add('hidden');
-    $('success').classList.remove('hidden');
-    $('protocol').textContent = protocol;
-    $('successText').textContent = `Sua inscrição para ${eventSnapshot.edition ? eventSnapshot.edition + ' · ' : ''}${eventSnapshot.name || 'Roda de Cura'} foi registrada. Agradecemos pela participação!`;
-    $('success').scrollIntoView({ behavior: 'smooth', block: 'center' });
-  } catch (error) {
-    console.error('Erro ao registrar inscrição:', error);
+    let busy = false;
+    let busyEnrollment = false;
+    let activeId = null;
+    let currentEvent = {};
+    let currentProtocol = "";
 
-    // Se a gravação dos dados falhar após reservar a vaga, desfaz os contadores.
-    if (adminReserved) {
-      try {
-        await runTransaction(ref(db, `${root}/events/${eventId}`), adminData => {
-          if (!adminData) return;
-          adminData.registeredCount = Math.max(0, (Number(adminData.registeredCount) || 0) - 1);
-          adminData.updatedAt = Date.now();
-          return adminData;
-        });
-      } catch (rollbackError) {
-        console.error('Falha ao reverter contador administrativo:', rollbackError);
+    function enrollmentTabIsEnabled() {
+      return currentEvent?.enrollmentTabEnabled === true;
+    }
+
+    function updateEnrollmentTabVisibility() {
+      const enabled = enrollmentTabIsEnabled();
+      $("tabInscricao").hidden = !enabled;
+      if (!enabled && !$("paneInscricao").hidden) activateTab("cadastro");
+      if (!enabled) {
+        $("tabInscricao").setAttribute("aria-hidden", "true");
+        $("tabInscricao").tabIndex = -1;
+      } else {
+        $("tabInscricao").removeAttribute("aria-hidden");
       }
     }
-    if (publicReserved) {
+
+    function activateTab(which) {
+      if (which === "inscricao" && !enrollmentTabIsEnabled()) which = "cadastro";
+      const cadastro = which === "cadastro";
+      $("paneCadastro").hidden = !cadastro;
+      $("paneInscricao").hidden = cadastro;
+      $("tabCadastro").classList.toggle("active", cadastro);
+      $("tabInscricao").classList.toggle("active", !cadastro);
+      $("tabCadastro").setAttribute("aria-selected", String(cadastro));
+      $("tabInscricao").setAttribute("aria-selected", String(!cadastro));
+      $("tabCadastro").tabIndex = cadastro ? 0 : -1;
+      $("tabInscricao").tabIndex = cadastro ? -1 : 0;
+    }
+
+    $("tabCadastro").addEventListener("click", () => activateTab("cadastro"));
+    $("tabInscricao").addEventListener("click", () => activateTab("inscricao"));
+    $("goToEnrollment").addEventListener("click", () => {
+      if (!enrollmentTabIsEnabled()) return activateTab("cadastro");
+      activateTab("inscricao");
+      $("tabInscricao").focus();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    function showMessage(id, text, error = false) {
+      const el = $(id);
+      el.textContent = text;
+      el.hidden = false;
+      el.classList.toggle("error", error);
+      el.classList.toggle("ok", !error);
+    }
+    function clearMessage(id) {
+      const el = $(id);
+      el.hidden = true;
+      el.textContent = "";
+      el.classList.remove("error", "ok");
+    }
+    function digits(value) { return String(value || "").replace(/\D/g, ""); }
+
+    function formatPhone(input) {
+      input.addEventListener("input", () => {
+        let value = digits(input.value).slice(0, 11);
+        if (value.length > 10) value = value.replace(/^(\d{2})(\d{5})(\d{1,4}).*/, "($1) $2-$3");
+        else if (value.length > 6) value = value.replace(/^(\d{2})(\d{4})(\d{1,4}).*/, "($1) $2-$3");
+        else if (value.length > 2) value = value.replace(/^(\d{2})(\d{1,5}).*/, "($1) $2");
+        input.value = value;
+      });
+    }
+    function formatCPF(input) {
+      input.addEventListener("input", () => {
+        let value = digits(input.value).slice(0, 11);
+        if (value.length > 9) value = value.replace(/^(\d{3})(\d{3})(\d{3})(\d{1,2}).*/, "$1.$2.$3-$4");
+        else if (value.length > 6) value = value.replace(/^(\d{3})(\d{3})(\d{1,3}).*/, "$1.$2.$3");
+        else if (value.length > 3) value = value.replace(/^(\d{3})(\d{1,3}).*/, "$1.$2");
+        input.value = value;
+      });
+    }
+    function validBirthDate(value) {
+      if (!value) return false;
+      const date = new Date(`${value}T00:00:00`);
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      return !Number.isNaN(date.getTime()) && date < today;
+    }
+    function validCPF(value) {
+      const n = digits(value);
+      if (n.length !== 11 || /^(\d)\1{10}$/.test(n)) return false;
+      let sum = 0;
+      for (let i = 0; i < 9; i++) sum += Number(n[i]) * (10 - i);
+      let digit = (sum * 10) % 11;
+      if (digit === 10) digit = 0;
+      if (digit !== Number(n[9])) return false;
+      sum = 0;
+      for (let i = 0; i < 10; i++) sum += Number(n[i]) * (11 - i);
+      digit = (sum * 10) % 11;
+      if (digit === 10) digit = 0;
+      return digit === Number(n[10]);
+    }
+    async function cpfHash(cpf) {
+      const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(cpf));
+      return [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, "0")).join("");
+    }
+
+    formatPhone($("phone"));
+    formatPhone($("emergencyPhone"));
+    formatCPF($("cpf"));
+    formatCPF($("enr-cpf"));
+    const todayISO = new Date();
+    const localToday = new Date(todayISO.getTime() - todayISO.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    $("birthDate").max = localToday;
+    $("enr-birthDate").max = localToday;
+
+    $("registrationForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      if (busy) return;
+      clearMessage("formMsg");
+
+      const cpf = digits($("cpf").value);
+      const allergyChoice = document.querySelector('input[name="hasAllergies"]:checked')?.value || "";
+      const data = {
+        name: $("name").value.trim(),
+        preferredName: $("preferredName").value.trim(),
+        birthDate: $("birthDate").value,
+        phone: $("phone").value.trim(),
+        email: $("email").value.trim(),
+        emergencyName: $("emergencyName").value.trim(),
+        emergencyPhone: $("emergencyPhone").value.trim(),
+        participatedBefore: document.querySelector('input[name="participated"]:checked')?.value || "",
+        healingIntent: $("healingIntent").value.trim(),
+        restrictions: $("restrictions").value.trim(),
+        hasAllergies: allergyChoice,
+        allergyDetails: allergyChoice === "Sim" ? $("allergyDetails").value.trim() : "",
+        discoverySource: $("discoverySource").value,
+        preceptAccepted: $("precept").checked,
+        privacyNoticeAcknowledged: $("lgpdConsent").checked,
+        whatsappContactConsent: $("whatsappConsent").checked
+      };
+
+      if (data.name.length < 3 || !data.preferredName) return showMessage("formMsg", "Preencha o nome completo e como prefere ser chamado(a).", true);
+      if (!validBirthDate(data.birthDate)) return showMessage("formMsg", "Informe uma data de nascimento válida.", true);
+      if (!validCPF(cpf)) return showMessage("formMsg", "Informe um CPF válido.", true);
+      if (digits(data.phone).length < 10) return showMessage("formMsg", "Informe um WhatsApp com DDD.", true);
+      if (data.emergencyPhone && digits(data.emergencyPhone).length < 10) return showMessage("formMsg", "Confira o telefone do contato de emergência.", true);
+      if (data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) return showMessage("formMsg", "Confira o endereço de e-mail.", true);
+      if (!data.participatedBefore || data.healingIntent.length < 3) return showMessage("formMsg", "Responda às perguntas sobre o trabalho espiritual.", true);
+      if (!data.hasAllergies || (data.hasAllergies === "Sim" && data.allergyDetails.length < 2)) return showMessage("formMsg", "Informe se possui alergias e, se sim, descreva quais.", true);
+      if (!data.preceptAccepted) return showMessage("formMsg", "Confirme a leitura das orientações de preceito.", true);
+      if (!data.privacyNoticeAcknowledged) return showMessage("formMsg", "É necessário confirmar a leitura do aviso de privacidade para concluir o cadastro.", true);
+
+      busy = true;
+      $("submit").disabled = true;
+      $("submit").textContent = "Enviando cadastro…";
       try {
-        await runTransaction(ref(db, `${root}/publicEvents/${eventId}`), publicData => {
-          if (!publicData) return;
-          publicData.registeredCount = Math.max(0, (Number(publicData.registeredCount) || 0) - 1);
-          publicData.updatedAt = Date.now();
-          return publicData;
-        });
-      } catch (rollbackError) {
-        console.error('Falha ao reverter contador público:', rollbackError);
+        const cpfHashValue = await cpfHash(cpf);
+        const lookupRef = ref(db, `${root}/participantLookup/${cpfHashValue}`);
+        const existing = await get(lookupRef);
+        if (existing.exists()) {
+          throw new Error("Já existe um cadastro com este CPF. Acesse a aba Inscrição para localizar seus dados.");
+        }
+
+        const item = push(ref(db, `${root}/participants`));
+        const participantId = item.key;
+        const now = Date.now();
+        const participantRecord = {
+          ...data,
+          cpfHash: cpfHashValue,
+          createdAt: now,
+          updatedAt: now
+        };
+
+        const updates = {};
+        updates[`participants/${participantId}`] = participantRecord;
+        updates[`participantLookup/${cpfHashValue}`] = participantId;
+        await update(ref(db, root), updates);
+
+        $("registrationForm").hidden = true;
+        $("success").hidden = false;
+        $("success").scrollIntoView({ behavior: "smooth", block: "center" });
+      } catch (error) {
+        console.error("Erro ao salvar cadastro:", error);
+        showMessage("formMsg", error?.message || "Não foi possível enviar o cadastro. Verifique a conexão e tente novamente.", true);
+      } finally {
+        busy = false;
+        $("submit").disabled = false;
+        $("submit").textContent = "Enviar cadastro";
       }
+    });
+
+    document.querySelectorAll('input[name="hasAllergies"]').forEach(input => {
+      input.addEventListener("change", () => {
+        $("allergyDetailsWrap").hidden =
+          document.querySelector('input[name="hasAllergies"]:checked')?.value !== "Sim";
+      });
+    });
+
+    function capacity(eventData) {
+      const configured = Number(eventData?.capacity ?? eventData?.totalSlots ?? 50);
+      return Number.isFinite(configured) && configured >= 0 ? Math.floor(configured) : 50;
     }
-    message(error.message || 'Não foi possível concluir sua inscrição. Tente novamente.', true);
-  } finally {
-    submitting = false;
-    $('submit').disabled = false;
-    $('submit').textContent = 'Confirmar minha inscrição';
-    const latest = latestEvent(latestPublicEvents);
-    if (latest && latest[0] === activeId && current.status === 'open' && registrationCount(current) < capacity(current)) {
-      $('submit').disabled = false;
+    function registeredCount(eventData) {
+      const value = Number(eventData?.registeredCount || 0);
+      return Number.isFinite(value) && value >= 0 ? Math.floor(value) : 0;
     }
-  }
-});
-</script>
+    function latestEvent(entries) {
+      return Object.entries(entries || {}).sort((a, b) =>
+        (Number(b[1]?.createdAt || b[1]?.created_at || 0)) -
+        (Number(a[1]?.createdAt || a[1]?.created_at || 0))
+      )[0] || null;
+    }
+    function formatDate(value) {
+      if (!value) return "Data a confirmar";
+      const date = new Date(`${value}T12:00:00`);
+      return Number.isNaN(date.getTime()) ? "Data a confirmar" :
+        date.toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric" });
+    }
+
+    function renderEvent(eventData, eventId) {
+      currentEvent = eventData || {};
+      activeId = eventId;
+      updateEnrollmentTabVisibility();
+      const total = capacity(currentEvent);
+      const enrolled = registeredCount(currentEvent);
+      const remaining = Math.max(0, total - enrolled);
+      const isOpen = currentEvent.status === "open" && remaining > 0;
+      const instructionsText = (currentEvent.instructions || "").trim();
+
+      $("pageTitle").textContent = currentEvent.name || "Roda de Cura";
+      $("edition").textContent = [
+        currentEvent.edition || "",
+        isOpen ? "Inscrições abertas" :
+          (currentEvent.status === "open" && remaining === 0 ? "Vagas esgotadas" : "Inscrições encerradas")
+      ].filter(Boolean).join(" · ");
+      $("date").textContent = formatDate(currentEvent.date);
+      $("time").textContent = currentEvent.time ? `Horário: ${currentEvent.time}` : "Horário a confirmar";
+      $("place").textContent = currentEvent.place || "Local a confirmar";
+      $("description").textContent = currentEvent.description || "As informações deste encontro serão divulgadas em breve.";
+      $("instructions").textContent = instructionsText;
+      $("instructions").hidden = !instructionsText;
+      $("capacity").textContent = total;
+      $("count").textContent = enrolled;
+      $("left").textContent = remaining;
+      $("progress").style.width = `${total ? Math.min(100, enrolled / total * 100) : 0}%`;
+      $("slotText").textContent = isOpen
+        ? `Há ${remaining} ${remaining === 1 ? "vaga disponível" : "vagas disponíveis"}.`
+        : (currentEvent.status === "open" ? "As vagas foram preenchidas." : "As inscrições estão encerradas.");
+      $("enr-enrollPanel").hidden = !isOpen;
+    }
+
+    function renderNoEvent() {
+      activeId = null;
+      currentEvent = {};
+      updateEnrollmentTabVisibility();
+      activateTab("cadastro");
+      $("edition").textContent = "Inscrições ainda não disponíveis";
+      $("date").textContent = "Data a confirmar";
+      $("time").textContent = "Horário a confirmar";
+      $("place").textContent = "Local a confirmar";
+      $("description").textContent = "As inscrições ainda não foram publicadas.";
+      $("instructions").textContent = "";
+      $("instructions").hidden = true;
+      $("capacity").textContent = "—";
+      $("count").textContent = "—";
+      $("left").textContent = "—";
+      $("progress").style.width = "0%";
+      $("slotText").textContent = "Nenhuma edição foi cadastrada até o momento.";
+      $("enr-enrollPanel").hidden = true;
+    }
+
+    onValue(ref(db, `${root}/publicEvents`), snapshot => {
+      const latest = latestEvent(snapshot.val() || {});
+      if (latest) renderEvent(latest[1], latest[0]);
+      else renderNoEvent();
+    }, error => {
+      console.error("Erro ao carregar edições:", error);
+      renderNoEvent();
+      showMessage("enr-formMsg", "Não foi possível carregar as edições. Verifique a conexão ou as permissões do Firebase.", true);
+    });
+
+    $("enr-enrollmentForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      if (busyEnrollment) return;
+      clearMessage("enr-formMsg");
+
+      const name = $("enr-name").value.trim();
+      const birthDate = $("enr-birthDate").value;
+      const cpf = digits($("enr-cpf").value);
+
+      if (name.length < 3) return showMessage("enr-formMsg", "Informe seu nome completo.", true);
+      if (!validBirthDate(birthDate)) return showMessage("enr-formMsg", "Informe uma data de nascimento válida.", true);
+      if (!validCPF(cpf)) return showMessage("enr-formMsg", "Informe um CPF válido.", true);
+      if (!$("enr-confirm").checked) return showMessage("enr-formMsg", "Confirme seus dados para continuar.", true);
+      if (!activeId || currentEvent.status !== "open") return showMessage("enr-formMsg", "Não há uma edição aberta para inscrição.", true);
+
+      busyEnrollment = true;
+      $("enr-submit").disabled = true;
+      $("enr-submit").textContent = "Confirmando inscrição…";
+
+      const eventId = activeId;
+      let publicReserved = false;
+      let adminReserved = false;
+      let registrationRef = null;
+      let registrationId = null;
+
+      try {
+        const cpfHashValue = await cpfHash(cpf);
+        const lookupSnapshot = await get(ref(db, `${root}/participantLookup/${cpfHashValue}`));
+
+        if (!lookupSnapshot.exists()) {
+          $("name").value = name;
+          $("birthDate").value = birthDate;
+          $("cpf").value = $("enr-cpf").value;
+          activateTab("cadastro");
+          showMessage("formMsg", "Não encontramos um cadastro com este CPF. Complete os dados restantes nesta aba e, depois, volte à Inscrição.", true);
+          $("registrationForm").scrollIntoView({ behavior: "smooth", block: "start" });
+          return;
+        }
+
+        const participantId = lookupSnapshot.val();
+        const participantSnapshot = await get(ref(db, `${root}/participants/${participantId}`));
+        if (!participantSnapshot.exists()) {
+          throw new Error("O índice do CPF foi localizado, mas os dados do cadastro não estão disponíveis. Entre em contato com a organização.");
+        }
+        const participant = participantSnapshot.val();
+        const normalizeName = value => String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().replace(/\s+/g, " ").toLowerCase();
+
+        if (normalizeName(participant.name) !== normalizeName(name) || participant.birthDate !== birthDate) {
+          throw new Error("Os dados não correspondem ao cadastro encontrado. Confira o nome e a data de nascimento.");
+        }
+
+        const latestSnapshot = await get(ref(db, `${root}/publicEvents`));
+        const latest = latestEvent(latestSnapshot.val() || {});
+        if (!latest || latest[0] !== eventId) throw new Error("Uma nova edição foi publicada. Atualize a página e tente novamente.");
+
+        const existingForEvent = await get(ref(db, `${root}/events/${eventId}/participants`));
+        const alreadyEnrolled = Object.values(existingForEvent.val() || {}).some(row =>
+          row?.participantId === participantId && row?.status !== "cancelled"
+        );
+        if (alreadyEnrolled) throw new Error("Este cadastro já possui uma inscrição ativa para esta edição.");
+
+        const publicTransaction = await runTransaction(ref(db, `${root}/publicEvents/${eventId}`), value => {
+          if (!value || value.status !== "open") return;
+          const total = capacity(value);
+          const enrolled = registeredCount(value);
+          if (enrolled >= total) return;
+          value.registeredCount = enrolled + 1;
+          value.updatedAt = Date.now();
+          return value;
+        });
+        if (!publicTransaction.committed) throw new Error("As vagas foram preenchidas ou as inscrições foram encerradas.");
+        publicReserved = true;
+
+        try {
+          const adminTransaction = await runTransaction(
+            ref(db, `${root}/events/${eventId}/registeredCount`),
+            current => Math.max(0, Number(current) || 0) + 1
+          );
+          adminReserved = adminTransaction.committed;
+        } catch (syncError) {
+          console.warn("Contador administrativo não atualizado:", syncError);
+        }
+
+        registrationRef = push(ref(db, `${root}/registrations`));
+        registrationId = registrationRef.key;
+        const protocol = `RC-${crypto.randomUUID().replace(/-/g, "").slice(0, 8).toUpperCase()}`;
+        currentProtocol = protocol;
+
+        const record = {
+          eventId,
+          participantId,
+          edition: currentEvent.edition || "",
+          eventName: currentEvent.name || "Roda de Cura",
+          name: participant.name,
+          preferredName: participant.preferredName || participant.name,
+          birthDate: participant.birthDate,
+          phone: participant.phone || "",
+          cpfHash: cpfHashValue,
+          protocol,
+          status: "active",
+          createdAt: Date.now()
+        };
+
+        const updates = {};
+        updates[`registrations/${registrationId}`] = record;
+        updates[`events/${eventId}/participants/${registrationId}`] = record;
+        await update(ref(db, root), updates);
+
+        $("enr-enrollmentForm").hidden = true;
+        $("enr-success").hidden = false;
+        $("enr-protocol").textContent = protocol;
+        $("enr-successText").textContent = `Sua inscrição para ${record.edition || record.eventName} foi registrada. Agradecemos pela participação!`;
+        $("enr-success").scrollIntoView({ behavior: "smooth", block: "center" });
+      } catch (error) {
+        console.error("Erro ao concluir inscrição:", error);
+        if (registrationRef) {
+          try { await set(registrationRef, null); } catch (cleanupError) { console.error(cleanupError); }
+        }
+        if (registrationId) {
+          try { await set(ref(db, `${root}/events/${eventId}/participants/${registrationId}`), null); } catch (cleanupError) { console.error(cleanupError); }
+        }
+        if (adminReserved) {
+          try {
+            await runTransaction(ref(db, `${root}/events/${eventId}/registeredCount`),
+              current => Math.max(0, (Number(current) || 0) - 1));
+          } catch (rollbackError) { console.error("Falha ao reverter contador administrativo:", rollbackError); }
+        }
+        if (publicReserved) {
+          try {
+            await runTransaction(ref(db, `${root}/publicEvents/${eventId}`), value => {
+              if (!value) return;
+              value.registeredCount = Math.max(0, registeredCount(value) - 1);
+              value.updatedAt = Date.now();
+              return value;
+            });
+          } catch (rollbackError) { console.error("Falha ao reverter contador público:", rollbackError); }
+        }
+        showMessage("enr-formMsg", error?.message || "Não foi possível concluir sua inscrição. Tente novamente.", true);
+      } finally {
+        busyEnrollment = false;
+        $("enr-submit").disabled = false;
+        $("enr-submit").textContent = "Confirmar inscrição";
+      }
+    });
+
+    $("copyProtocol").addEventListener("click", async () => {
+      if (!currentProtocol && $("enr-protocol").textContent) currentProtocol = $("enr-protocol").textContent;
+      try {
+        await navigator.clipboard.writeText(currentProtocol);
+        $("copyProtocol").textContent = "Protocolo copiado";
+      } catch {
+        showMessage("enr-formMsg", "Não foi possível copiar automaticamente. Selecione e copie o protocolo.", true);
+      }
+    });
+  </script>
 </body>
 </html>
+```[cite: 1, 2]
+
+Quer ajustar algum detalhe específico das orientações ou do formulário de inscrição?
